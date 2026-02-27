@@ -1,0 +1,35 @@
+{
+  "kind": "collectionType",
+  "collectionName": "resumes",
+  "info": {
+    "singularName": "resume",
+    "pluralName": "resumes",
+    "displayName": "Resume"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "candidiate": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::candidiate.candidiate"
+    },
+    "fileUrl": {
+      "type": "string"
+    },
+    "skillSummary": {
+      "type": "text"
+    },
+    "experienceYear": {
+      "type": "string",
+      "required": false,
+      "unique": false,
+      "regex": "\"Fresher\" \"Entry Level\" \"Senior Level\""
+    },
+    "uploadedAt": {
+      "type": "datetime"
+    }
+  }
+}

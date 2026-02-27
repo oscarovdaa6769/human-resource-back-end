@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_shared_roles",
+  "info": {
+    "displayName": "Role"
+  },
+  "options": {},
+  "attributes": {
+    "min_role": {
+      "type": "integer"
+    },
+    "max_role": {
+      "type": "integer"
+    }
+  },
+  "config": {}
+}

@@ -1,0 +1,101 @@
+{
+  "kind": "collectionType",
+  "collectionName": "job_postings",
+  "info": {
+    "singularName": "job-posting",
+    "pluralName": "job-postings",
+    "displayName": "JobPosting"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "company": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::company.company"
+    },
+    "recruiter": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::recruiter.recruiter"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "requirements": {
+      "type": "blocks"
+    },
+    "salary_range": {
+      "type": "component",
+      "component": "shared.salary-range",
+      "repeatable": true
+    },
+    "location": {
+      "type": "enumeration",
+      "enum": [
+        "Phnom_Penh",
+        "Banteay_Meanchey",
+        "Battambang",
+        "Kampong_Cham",
+        "Kampong_Chhnang",
+        "Kampong_Speu",
+        "Kampong_Thom",
+        "Kampot",
+        "Kandal",
+        "Kep",
+        "Koh_Kong",
+        "Kratié",
+        "Mondulkiri",
+        "Oddar_Meanchey",
+        "Pailin",
+        "Preah_Sihanouk",
+        "Preah_Vihear",
+        "Prey_Veng",
+        "Pursat",
+        "Ratanakiri",
+        "Siem_Reap",
+        "Stung_Treng",
+        "Svay_Rieng",
+        "Takéo",
+        "Tboung_Khmum"
+      ]
+    },
+    "job_type": {
+      "type": "enumeration",
+      "enum": [
+        "Full_time",
+        "Part_time",
+        "Temporary",
+        "Seasonal",
+        "Leased",
+        "At_will"
+      ]
+    },
+    "state": {
+      "type": "enumeration",
+      "enum": [
+        "Approved",
+        "Reject",
+        "Pende"
+      ]
+    },
+    "postAt": {
+      "type": "enumeration",
+      "enum": [
+        "Facebook",
+        "Instagram",
+        "Twitter",
+        "LInkedIn",
+        "Github"
+      ]
+    },
+    "expiredAt": {
+      "type": "date"
+    }
+  }
+}

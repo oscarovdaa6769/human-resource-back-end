@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_shared_location_s",
+  "info": {
+    "displayName": "location ",
+    "icon": "pinMap"
+  },
+  "options": {},
+  "attributes": {
+    "location": {
+      "type": "enumeration",
+      "enum": [
+        "Phnom_Penh",
+        "Siem_Reap",
+        "Battambang",
+        "Sihanoukville (or Preah_Sihanouk)",
+        "Kampot",
+        "Kep",
+        "Kratie",
+        "Banlung",
+        "Poipet",
+        "Koh_Kong"
+      ]
+    }
+  },
+  "config": {}
+}

@@ -496,6 +496,56 @@ export interface ApiAboutAbout extends Struct.SingleTypeSchema {
   };
 }
 
+export interface ApiApplicationApplication extends Struct.CollectionTypeSchema {
+  collectionName: 'applications';
+  info: {
+    displayName: 'Application';
+    pluralName: 'applications';
+    singularName: 'application';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    applyAt: Schema.Attribute.DateTime;
+    candidiate: Schema.Attribute.Relation<
+      'oneToOne',
+      'api::candidiate.candidiate'
+    >;
+    coverLetter: Schema.Attribute.Blocks;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    job_posting: Schema.Attribute.Relation<
+      'oneToOne',
+      'api::job-posting.job-posting'
+    >;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::application.application'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    resume: Schema.Attribute.Relation<'oneToOne', 'api::resume.resume'>;
+    state: Schema.Attribute.Enumeration<
+      [
+        'Pending',
+        'Reviewed',
+        'Shortlisted',
+        'Interviewed',
+        'Offered',
+        'Rejected',
+        'Hired',
+      ]
+    >;
+    updateAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiArticleArticle extends Struct.CollectionTypeSchema {
   collectionName: 'articles';
   info: {
@@ -568,6 +618,67 @@ export interface ApiAuthorAuthor extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiCandidiateCandidiate extends Struct.CollectionTypeSchema {
+  collectionName: 'candidiates';
+  info: {
+    displayName: 'Candidiate';
+    pluralName: 'candidiates';
+    singularName: 'candidiate';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createAt: Schema.Attribute.DateTime;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    email: Schema.Attribute.Email;
+    full_name: Schema.Attribute.String;
+    linkedinUrl: Schema.Attribute.String;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::candidiate.candidiate'
+    > &
+      Schema.Attribute.Private;
+    location: Schema.Attribute.Enumeration<
+      [
+        'Phnom_Penh',
+        'Banteay_Meanchey',
+        'Battambang',
+        'Kampong_Cham',
+        'Kampong_Chhnang',
+        'Kampong_Speu',
+        'Kampong_Thom',
+        'Kampot',
+        'Kandal',
+        'Kep',
+        'Koh_Kong',
+        'Krati\u00E9',
+        'Mondulkiri',
+        'Oddar_Meanchey',
+        'Pailin',
+        'Preah_Sihanouk',
+        'Preah_Vihear',
+        'Prey_Veng',
+        'Pursat',
+        'Ratanakiri',
+        'Siem_Reap',
+        'Stung_Treng',
+        'Svay_Rieng',
+        'Tak\u00E9o',
+        'Tboung_Khmum',
+      ]
+    >;
+    phone: Schema.Attribute.BigInteger;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiCategoryCategory extends Struct.CollectionTypeSchema {
   collectionName: 'categories';
   info: {
@@ -600,6 +711,67 @@ export interface ApiCategoryCategory extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiCompanyCompany extends Struct.CollectionTypeSchema {
+  collectionName: 'companies';
+  info: {
+    displayName: 'Company';
+    pluralName: 'companies';
+    singularName: 'company';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    created: Schema.Attribute.Date;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    description: Schema.Attribute.Blocks;
+    industry: Schema.Attribute.String;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::company.company'
+    > &
+      Schema.Attribute.Private;
+    location: Schema.Attribute.Enumeration<
+      [
+        'Phnom_Penh',
+        'Banteay_Meanchey',
+        'Battambang',
+        'Kampong_Cham',
+        'Kampong_Chhnang',
+        'Kampong_Speu',
+        'Kampong_Thom',
+        'Kampot',
+        'Kandal',
+        'Kep',
+        'Koh_Kong',
+        'Krati\u00E9',
+        'Mondulkiri',
+        'Oddar_Meanchey',
+        'Pailin',
+        'Preah_Sihanouk',
+        'Preah_Vihear',
+        'Prey_Veng',
+        'Pursat',
+        'Ratanakiri',
+        'Siem_Reap',
+        'Stung_Treng',
+        'Svay_Rieng',
+        'Tak\u00E9o',
+        'Tboung_Khmum',
+      ]
+    >;
+    name: Schema.Attribute.String;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    website: Schema.Attribute.String;
+  };
+}
+
 export interface ApiGlobalGlobal extends Struct.SingleTypeSchema {
   collectionName: 'globals';
   info: {
@@ -626,6 +798,224 @@ export interface ApiGlobalGlobal extends Struct.SingleTypeSchema {
     publishedAt: Schema.Attribute.DateTime;
     siteDescription: Schema.Attribute.Text & Schema.Attribute.Required;
     siteName: Schema.Attribute.String & Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiInterviewInterview extends Struct.CollectionTypeSchema {
+  collectionName: 'interviews';
+  info: {
+    displayName: 'Interview';
+    pluralName: 'interviews';
+    singularName: 'interview';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    application: Schema.Attribute.Relation<
+      'oneToOne',
+      'api::application.application'
+    >;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    durationMinutes: Schema.Attribute.Integer;
+    feedback: Schema.Attribute.Blocks;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::interview.interview'
+    > &
+      Schema.Attribute.Private;
+    meetingLink: Schema.Attribute.String;
+    publishedAt: Schema.Attribute.DateTime;
+    rating: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 5;
+          min: 0;
+        },
+        number
+      > &
+      Schema.Attribute.DefaultTo<0>;
+    recruiter: Schema.Attribute.Relation<
+      'oneToOne',
+      'api::recruiter.recruiter'
+    >;
+    scheduleAt: Schema.Attribute.DateTime;
+    state: Schema.Attribute.Enumeration<
+      ['Upcoming', 'Done', 'Cancelled', 'NoShow']
+    >;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiJobPostingJobPosting extends Struct.CollectionTypeSchema {
+  collectionName: 'job_postings';
+  info: {
+    displayName: 'JobPosting';
+    pluralName: 'job-postings';
+    singularName: 'job-posting';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    company: Schema.Attribute.Relation<'oneToOne', 'api::company.company'>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    description: Schema.Attribute.Text;
+    expiredAt: Schema.Attribute.Date;
+    job_type: Schema.Attribute.Enumeration<
+      ['Full_time', 'Part_time', 'Temporary', 'Seasonal', 'Leased', 'At_will']
+    >;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::job-posting.job-posting'
+    > &
+      Schema.Attribute.Private;
+    location: Schema.Attribute.Enumeration<
+      [
+        'Phnom_Penh',
+        'Banteay_Meanchey',
+        'Battambang',
+        'Kampong_Cham',
+        'Kampong_Chhnang',
+        'Kampong_Speu',
+        'Kampong_Thom',
+        'Kampot',
+        'Kandal',
+        'Kep',
+        'Koh_Kong',
+        'Krati\u00E9',
+        'Mondulkiri',
+        'Oddar_Meanchey',
+        'Pailin',
+        'Preah_Sihanouk',
+        'Preah_Vihear',
+        'Prey_Veng',
+        'Pursat',
+        'Ratanakiri',
+        'Siem_Reap',
+        'Stung_Treng',
+        'Svay_Rieng',
+        'Tak\u00E9o',
+        'Tboung_Khmum',
+      ]
+    >;
+    postAt: Schema.Attribute.Enumeration<
+      ['Facebook', 'Instagram', 'Twitter', 'LInkedIn', 'Github']
+    >;
+    publishedAt: Schema.Attribute.DateTime;
+    recruiter: Schema.Attribute.Relation<
+      'oneToOne',
+      'api::recruiter.recruiter'
+    >;
+    requirements: Schema.Attribute.Blocks;
+    salary_range: Schema.Attribute.Component<'shared.salary-range', true>;
+    state: Schema.Attribute.Enumeration<['Approved', 'Reject', 'Pende']>;
+    title: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiRecruiterRecruiter extends Struct.CollectionTypeSchema {
+  collectionName: 'recruiters';
+  info: {
+    displayName: 'Recruiter';
+    pluralName: 'recruiters';
+    singularName: 'recruiter';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    company: Schema.Attribute.Relation<'oneToOne', 'api::company.company'>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    email: Schema.Attribute.Email;
+    full_name: Schema.Attribute.String;
+    is_active: Schema.Attribute.Boolean;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::recruiter.recruiter'
+    > &
+      Schema.Attribute.Private;
+    phone: Schema.Attribute.BigInteger;
+    publishedAt: Schema.Attribute.DateTime;
+    role: Schema.Attribute.Component<'shared.role', false>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiResumeResume extends Struct.CollectionTypeSchema {
+  collectionName: 'resumes';
+  info: {
+    displayName: 'Resume';
+    pluralName: 'resumes';
+    singularName: 'resume';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    candidiate: Schema.Attribute.Relation<
+      'oneToOne',
+      'api::candidiate.candidiate'
+    >;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    experienceYear: Schema.Attribute.String;
+    fileUrl: Schema.Attribute.String;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::resume.resume'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    skillSummary: Schema.Attribute.Text;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    uploadedAt: Schema.Attribute.DateTime;
+  };
+}
+
+export interface ApiSkillSkill extends Struct.CollectionTypeSchema {
+  collectionName: 'skills';
+  info: {
+    displayName: 'Skill';
+    pluralName: 'skills';
+    singularName: 'skill';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    category: Schema.Attribute.Text;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<'oneToMany', 'api::skill.skill'> &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    skill_name: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -1145,10 +1535,18 @@ declare module '@strapi/strapi' {
       'admin::transfer-token-permission': AdminTransferTokenPermission;
       'admin::user': AdminUser;
       'api::about.about': ApiAboutAbout;
+      'api::application.application': ApiApplicationApplication;
       'api::article.article': ApiArticleArticle;
       'api::author.author': ApiAuthorAuthor;
+      'api::candidiate.candidiate': ApiCandidiateCandidiate;
       'api::category.category': ApiCategoryCategory;
+      'api::company.company': ApiCompanyCompany;
       'api::global.global': ApiGlobalGlobal;
+      'api::interview.interview': ApiInterviewInterview;
+      'api::job-posting.job-posting': ApiJobPostingJobPosting;
+      'api::recruiter.recruiter': ApiRecruiterRecruiter;
+      'api::resume.resume': ApiResumeResume;
+      'api::skill.skill': ApiSkillSkill;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;
       'plugin::i18n.locale': PluginI18NLocale;

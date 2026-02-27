@@ -1,0 +1,51 @@
+{
+  "kind": "collectionType",
+  "collectionName": "applications",
+  "info": {
+    "singularName": "application",
+    "pluralName": "applications",
+    "displayName": "Application"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "job_posting": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::job-posting.job-posting"
+    },
+    "candidiate": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::candidiate.candidiate"
+    },
+    "resume": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::resume.resume"
+    },
+    "coverLetter": {
+      "type": "blocks"
+    },
+    "state": {
+      "type": "enumeration",
+      "enum": [
+        "Pending",
+        "Reviewed",
+        "Shortlisted",
+        "Interviewed",
+        "Offered",
+        "Rejected",
+        "Hired"
+      ]
+    },
+    "applyAt": {
+      "type": "datetime"
+    },
+    "updateAt": {
+      "type": "datetime"
+    }
+  }
+}

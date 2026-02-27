@@ -1,0 +1,52 @@
+{
+  "kind": "collectionType",
+  "collectionName": "interviews",
+  "info": {
+    "singularName": "interview",
+    "pluralName": "interviews",
+    "displayName": "Interview"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "application": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::application.application"
+    },
+    "recruiter": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::recruiter.recruiter"
+    },
+    "scheduleAt": {
+      "type": "datetime"
+    },
+    "durationMinutes": {
+      "type": "integer"
+    },
+    "meetingLink": {
+      "type": "string"
+    },
+    "state": {
+      "type": "enumeration",
+      "enum": [
+        "Upcoming",
+        "Done",
+        "Cancelled",
+        "NoShow"
+      ]
+    },
+    "feedback": {
+      "type": "blocks"
+    },
+    "rating": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 5
+    }
+  }
+}

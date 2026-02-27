@@ -1,0 +1,60 @@
+{
+  "kind": "collectionType",
+  "collectionName": "companies",
+  "info": {
+    "singularName": "company",
+    "pluralName": "companies",
+    "displayName": "Company"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string"
+    },
+    "industry": {
+      "type": "string"
+    },
+    "website": {
+      "type": "string"
+    },
+    "description": {
+      "type": "blocks"
+    },
+    "created": {
+      "type": "date"
+    },
+    "location": {
+      "type": "enumeration",
+      "enum": [
+        "Phnom_Penh",
+        "Banteay_Meanchey",
+        "Battambang",
+        "Kampong_Cham",
+        "Kampong_Chhnang",
+        "Kampong_Speu",
+        "Kampong_Thom",
+        "Kampot",
+        "Kandal",
+        "Kep",
+        "Koh_Kong",
+        "Kratié",
+        "Mondulkiri",
+        "Oddar_Meanchey",
+        "Pailin",
+        "Preah_Sihanouk",
+        "Preah_Vihear",
+        "Prey_Veng",
+        "Pursat",
+        "Ratanakiri",
+        "Siem_Reap",
+        "Stung_Treng",
+        "Svay_Rieng",
+        "Takéo",
+        "Tboung_Khmum"
+      ]
+    }
+  }
+}
